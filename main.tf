@@ -12,5 +12,14 @@ resource "aws_lambda_function_scaling_config" "lambda_function_scaling_configs" 
       min_execution_environments = function_scaling_config.value.min_execution_environments
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

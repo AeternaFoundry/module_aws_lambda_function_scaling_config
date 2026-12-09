@@ -9,6 +9,10 @@ Optional:
     - function_scaling_config (block):
         - max_execution_environments (optional)
         - min_execution_environments (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -19,6 +23,11 @@ EOT
       max_execution_environments = optional(number)
       min_execution_environments = optional(number)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
